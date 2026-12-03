@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#7254cf"><title>Волшебный алфавит</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--p:#7254cf;--ink:#352b55}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#eee8ff,#fff5e8,#e7fff5);font-family:system-ui;color:var(--ink)}button{font:inherit;border:0;cursor:pointer}.app{max-width:540px;margin:auto;padding:14px}.card,.hero{background:#ffffffdf;border:2px solid white;border-radius:22px;padding:14px;margin:10px 0;box-shadow:0 6px 20px #6c55a51a}header{display:flex;gap:12px;align-items:center}.fox{font-size:45px;background:white;border-radius:18px;padding:5px}h1{font-size:21px;color:#6047b3;margin:0}.muted{font-size:12px;color:#887b9e}.stats{display:flex;justify-content:space-between;font-weight:800;font-size:13px}.bar{height:11px;background:#eee9fa;border-radius:20px;margin-top:8px;overflow:hidden}.bar span{display:block;height:100%;background:#78d6ad;width:0}.pills{margin-top:8px;font-size:12px}.nav,.row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.nav button{padding:10px 2px;border-radius:13px;background:#fff;color:#6b5b90;font-size:11px;font-weight:850}.nav .active,.btn{background:var(--p);color:white}.page{display:none}.page.active{display:block}.title{font-weight:900;font-size:17px;margin-bottom:10px}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.letter{aspect-ratio:1;border-radius:13px;background:white;color:#654bb6;font-size:21px;font-weight:900;box-shadow:0 3px #e5dcfa}.letter.done{background:#dfffee;color:#21855d}.hero{text-align:center;background:linear-gradient(140deg,#fff0c9,#ffe5f0)}.big{font-size:80px;font-weight:1000;color:#704fc5}.pic{font-size:70px}.word{font-size:23px;font-weight:900;color:#6047b3}.speech{background:white;border-radius:14px;padding:9px;margin:8px}.btn,.alt{padding:12px 8px;border-radius:14px;font-weight:850}.alt{background:white;color:#654bb6;box-shadow:0 3px #e5dcfa}.actions{display:flex;gap:8px;margin-top:9px}.actions>*{flex:1}.mini{display:none}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choice,.pair,.tile{background:white;border-radius:14px;padding:14px;font-size:25px;font-weight:900;color:#6047b3}.pairgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.pair{aspect-ratio:1;padding:5px}.pair.matched{background:#dfffee}.canvasbox{background:white;border:2px dashed #c9b9f5;border-radius:15px;touch-action:none}canvas{width:100%;height:190px;touch-action:none}.map{display:grid;grid-template-columns:1fr 1fr;gap:9px}.world{background:#e2fff0;border-radius:17px;padding:18px 5px;font-weight:850}.world:nth-child(2){background:#fff0d2}.world:nth-child(3){background:#e9e2ff}.world:nth-child(4){background:#ffe5f0}.emoji{font-size:35px;display:block}.notice{text-align:center;min-height:25px;font-weight:800;font-size:13px;margin:8px}.character{font-size:42px;display:inline-block;animation:bob 2s infinite}@keyframes bob{50%{transform:translateY(-5px)}}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;max-width:240px;margin:12px auto}.tile{aspect-ratio:1}.tile.sel{outline:3px solid var(--p)}.small{text-align:center;font-size:11px;color:#9389a7}
+
+/* Версия 3: сказочные иллюстрации и оживший мир */
+.story-hero{position:relative;overflow:hidden;border-radius:24px;padding:16px;background:linear-gradient(145deg,#c9f4ff,#e8e0ff 55%,#fff0c9);border:2px solid #fff;box-shadow:0 7px 22px #55418b18;margin:12px 0}
+.story-sky{display:flex;align-items:center;justify-content:space-around;min-height:118px;position:relative}
+.story-sky .sun{position:absolute;right:14px;top:0;font-size:35px;animation:spin 18s linear infinite}
+.filya{font-size:76px;filter:drop-shadow(0 5px 2px #8b6a3a33);animation:foxHop 2.1s ease-in-out infinite;transform-origin:bottom}
+.friend{font-size:48px;display:inline-block;animation:bob 1.8s ease-in-out infinite}
+.friend:nth-child(2){animation-delay:.25s}.friend:nth-child(3){animation-delay:.5s}
+@keyframes foxHop{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-11px) rotate(3deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.story-line{font-weight:850;text-align:center;font-size:14px;line-height:1.4}
+.map-art{position:relative;min-height:330px;border-radius:22px;overflow:hidden;background:linear-gradient(#a8e7ff 0 42%,#a7e7a9 42% 100%);border:3px solid white;box-shadow:0 6px 20px #557d5b22;margin:12px 0}
+.map-art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 80%,#75c979 0 17%,transparent 18%),radial-gradient(ellipse at 85% 75%,#7bd17d 0 20%,transparent 21%),radial-gradient(ellipse at 48% 58%,#b5e9a4 0 20%,transparent 21%),linear-gradient(155deg,transparent 45%,#f8e5a5 46% 51%,transparent 52%);opacity:.95}
+.map-cloud{position:absolute;font-size:30px;top:12px;animation:cloud 7s ease-in-out infinite alternate}
+@keyframes cloud{to{transform:translateX(20px)}}
+.map-stop{position:absolute;z-index:2;min-width:92px;padding:8px 5px;border-radius:16px;background:#fffefa;border:2px solid #fff;box-shadow:0 4px 0 #d7d0b7;font-size:12px;font-weight:900;color:#55458b}
+.map-stop b{display:block;font-size:27px}.map-stop.locked{filter:grayscale(1);opacity:.65}.map-stop.done{background:#dcffeb;border-color:#7bd5a4}
+.map-stop.s1{left:5%;top:48%}.map-stop.s2{right:5%;top:28%}.map-stop.s3{left:34%;top:68%}.map-stop.s4{right:7%;bottom:5%}
+.map-path{position:absolute;z-index:1;left:18%;top:43%;width:65%;height:48%;border-bottom:7px dotted #fff3a6;border-radius:50%;transform:rotate(-18deg)}
+.quest{background:#fff;border-radius:16px;padding:12px;margin-top:10px;border:2px solid #eee8ff}
+.quest button{margin-top:8px;width:100%}
+.speech-btn{background:#fff;color:#654bb6;border-radius:14px;padding:10px 14px;font-weight:900}
+@media(max-width:380px){.map-stop{min-width:80px;font-size:11px}.map-stop b{font-size:23px}}
+</style></head><body><div class="app">
+<header><div class="fox">🦊</div><div><h1>Волшебный алфавит</h1><div class="muted">Лисёнок Филя зовёт играть и учиться!</div></div></header>
+<div class="story-hero">
+<div class="story-sky"><span class="sun">☀️</span><span class="friend">🐻</span><span class="filya">🦊</span><span class="friend">🐰</span></div>
+<div class="story-line" id="filyaLine">Привет, дружок! Я Филя. Вместе отправимся в страну букв!</div>
+<div style="text-align:center;margin-top:9px"><button class="speech-btn" id="filyaTalk">🗣️ Послушать Филю</button></div>
+</div>
+<div class="card"><div class="stats"><span>Мой прогресс</span><span id="pt">0 из 33 букв</span></div><div class="bar"><span id="pb"></span></div><div class="pills">⭐ Звёзды: <b id="stars">0</b>　🏅 Выучено: <b id="count">0</b>/33　🎁 <span id="giftstatus">Подарок дня</span></div></div>
+<nav class="nav"><button class="active" data-page="letters">🔤 Буквы</button><button data-page="games">🎮 Игры</button><button data-page="world">🗺️ Мир</button><button data-page="rewards">🎁 Награды</button></nav>
+<section class="page active" id="letters"><div class="title">Выбери букву</div><div class="grid" id="grid"></div><div class="hero"><div class="muted">Буква дня</div><div class="big" id="big">А а</div><div class="pic" id="pic">🍉</div><div class="word" id="word">А — арбуз</div><div class="speech" id="speech">Привет! Давай учиться вместе!</div><div class="actions"><button class="btn" id="listen">🔊 Послушать</button><button class="alt" id="learn">⭐ Выучил!</button></div><div class="actions"><button class="alt" id="prev">← Назад</button><button class="alt" id="next">Дальше →</button></div></div></section>
+<section class="page" id="games"><div class="title">Выбери игру</div><div class="actions"><button class="btn" data-mini="trace">✍️ Обведи букву</button><button class="btn" data-mini="build">🧩 Собери слово</button></div><div class="actions"><button class="alt" data-mini="pairs">🃏 Найди пару</button><button class="alt" data-mini="puzzle">🧩 Пазл</button></div>
+<div class="card mini" id="trace"><div class="title">Обведи букву пальчиком</div><div class="canvasbox"><canvas id="canvas" width="500" height="250"></canvas></div><div class="notice" id="traceMsg">Проведи пальцем по букве!</div><div class="actions"><button class="alt" id="clear">Очистить</button><button class="btn" id="traceDone">Готово ⭐</button></div></div>
+<div class="card mini" id="build"><div class="title">Собери слово</div><div class="pic" id="wemoji" style="text-align:center">🐱</div><div class="word" id="slots" style="text-align:center">_ _ _</div><div class="choices" id="choices"></div><div class="notice" id="buildMsg"></div><div class="actions"><button class="alt" id="resetWord">Заново</button><button class="btn" id="nextWord">Другое слово</button></div></div>
+<div class="card mini" id="pairs"><div class="title">Найди одинаковые картинки</div><div class="pairgrid" id="pairgrid"></div><div class="notice" id="pairMsg">Найди все пары!</div><button class="btn" id="againPairs">Новая игра</button></div>
+<div class="card mini" id="puzzle"><div class="title">Собери пазл</div><div class="pic" style="text-align:center">🦊🌳⭐🏡</div><div class="muted" style="text-align:center">Нажми на две части, чтобы поменять их местами.</div><div class="tiles" id="tiles"></div><div class="notice" id="puzzleMsg"></div><button class="btn" id="shuffle">Перемешать</button></div></section>
+<section class="page" id="world"><div class="title">Сказочный мир Фили</div><div class="speech">Выбирай мир для нового приключения!</div><div class="map-art">
+<span class="map-cloud" style="left:12%">☁️</span><span class="map-cloud" style="right:18%;top:18px">☁️</span>
+<div class="map-path"></div>
+<button class="map-stop s1" data-stop="0"><b>🌳</b>Лес букв</button>
+<button class="map-stop s2" data-stop="1"><b>🍭</b>Долина слов</button>
+<button class="map-stop s3" data-stop="2"><b>🏰</b>Замок загадок</button>
+<button class="map-stop s4" data-stop="3"><b>🐾</b>Звериная поляна</button>
+</div>
+<div class="quest" id="questBox"><b id="questTitle">🌳 Лес букв</b><p id="questDesc">Первое приключение ждёт тебя! Выучи любую букву.</p><div class="muted" id="questProgress">Открыто для маленьких исследователей</div><button class="btn" id="questGo">Начать приключение</button></div><div class="card"><div class="title">Друзья Фили</div><div class="actions"><div style="text-align:center"> <span class="character">🦊</span><br>Филя</div><div style="text-align:center"><span class="character">🐻</span><br>Топа</div><div style="text-align:center"><span class="character">🐰</span><br>Ляля</div></div></div><div class="notice" id="worldMsg"></div></section>
+<section class="page" id="rewards"><div class="card" style="text-align:center"><div class="pic">🎁</div><div class="title">Подарок дня</div><p id="giftText">Забери 5 звёздочек!</p><button class="btn" id="gift">Открыть подарок</button></div><div class="card"><div class="title">Задание дня</div><p id="task">Выучи одну новую букву или закончи игру.</p><div class="bar"><span id="taskbar"></span></div><div class="notice" id="taskmsg">Награда за выполнение — 3 звезды.</div></div><div class="card" style="text-align:center">🏆 Твои звёзды: <b id="total">0</b><br>Выучено букв: <b id="totalletters">0</b>/33</div></section>
+<div class="small">Прогресс сохраняется на этом устройстве. Играйте вместе со взрослым.</div></div>
+<script>
+const A=[['А','🍉','арбуз'],['Б','🍌','банан'],['В','🚁','вертолёт'],['Г','🍄','гриб'],['Д','🏠','дом'],['Е','🦝','енот'],['Ё','🌲','ёлка'],['Ж','🪲','жук'],['З','☂️','зонт'],['И','🧸','игрушка'],['Й','🧘','йога'],['К','🐱','кот'],['Л','🦊','лиса'],['М','🍋','лимон'],['Н','🦏','носорог'],['О','🍊','апельсин'],['П','🐼','панда'],['Р','🐟','рыба'],['С','☀️','солнце'],['Т','🐯','тигр'],['У','🐌','улитка'],['Ф','🔦','фонарик'],['Х','🐹','хомяк'],['Ц','🐤','цыплёнок'],['Ч','🫖','чайник'],['Ш','🎈','шар'],['Щ','🧹','щётка'],['Ъ','🪧','твёрдый знак'],['Ы','🧀','сыр'],['Ь','🪶','мягкий знак'],['Э','⚡','эхо'],['Ю','🪀','юла'],['Я','🍎','яблоко']];
+const W=[['КОТ','🐱'],['ДОМ','🏠'],['МИР','🌍'],['СОК','🧃'],['МАК','🌺'],['ЛИСА','🦊']];
+const $=x=>document.getElementById(x);let idx=0,learned=JSON.parse(localStorage.maLearned||'[]'),stars=+(localStorage.maStars||0),day=new Date().toLocaleDateString('en-CA'),giftDay=localStorage.maGift||'',taskDay=localStorage.maTask||'';
+function save(){localStorage.maLearned=JSON.stringify(learned);localStorage.maStars=stars;refresh()}
+function refresh(){let n=learned.length;$('pt').textContent=n+' из 33 букв';$('pb').style.width=n/33*100+'%';$('stars').textContent=stars;$('count').textContent=n;$('total').textContent=stars;$('totalletters').textContent=n;$('giftstatus').textContent=giftDay===day?'Получен':'Подарок дня';$('taskbar').style.width=taskDay===day?'100%':'0%';$('taskmsg').textContent=taskDay===day?'Задание выполнено! ⭐':'Награда за выполнение — 3 звезды.';document.querySelectorAll('.letter').forEach((b,i)=>b.classList.toggle('done',learned.includes(i)))}
+function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ru-RU';u.rate=.83;u.pitch=1.35;let v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ru'));if(v)u.voice=v;speechSynthesis.speak(u)}
+function show(i){idx=(i+33)%33;let x=A[idx];$('big').textContent=x[0]+' '+x[0].toLowerCase();$('pic').textContent=x[1];$('word').textContent=x[0]+' — '+x[2];$('speech').textContent='Привет! Это буква '+x[0]+'. '+x[0]+' — '+x[2]+'! Повтори за мной!';say(x[0]+'. '+x[2]+'. Повтори букву '+x[0]);guide();refresh()}
+function completeTask(){if(taskDay!==day){taskDay=day;localStorage.maTask=day;stars+=3;save()}}
+function mark(){if(!learned.includes(idx)){learned.push(idx);stars+=2;save();$('speech').textContent='Ура! Новая буква выучена!';say('Ура! Ты молодец!')}else say('Ты уже знаешь эту букву!');completeTask()}
+function renderGrid(){$('grid').innerHTML='';A.forEach((x,i)=>{let b=document.createElement('button');b.className='letter';b.textContent=x[0];b.onclick=()=>show(i);$('grid').append(b)});refresh()}
+$('learn').onclick=mark;$('listen').onclick=()=>say(A[idx][0]+'. '+A[idx][2]);$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>show(idx+1);
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page))});
+document.querySelectorAll('[data-mini]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mini').forEach(x=>x.style.display='none');$(b.dataset.mini).style.display='block';if(b.dataset.mini==='build')newWord();if(b.dataset.mini==='pairs')newPairs();if(b.dataset.mini==='puzzle')newPuzzle()});
+document.querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>{$('worldMsg').textContent='Ты отправился в '+b.dataset.world+'! Новые задания скоро появятся.';say('Вперёд, к приключениям!')});
+// Finger tracing canvas
+const c=$('canvas'),ctx=c.getContext('2d');let drawing=false,strokes=0;function guide(){ctx.clearRect(0,0,500,250);ctx.save();ctx.font='bold 190px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.setLineDash([8,9]);ctx.lineWidth=4;ctx.strokeStyle='#d7c9f6';ctx.strokeText(A[idx][0],250,130);ctx.restore()}
+function point(e){let r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*500/r.width,y:(e.clientY-r.top)*250/r.height}}
+c.onpointerdown=e=>{drawing=true;strokes++;c.setPointerCapture(e.pointerId);let p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.strokeStyle='#7657d5';ctx.lineWidth=13;ctx.lineCap='round';ctx.lineJoin='round'};
+c.onpointermove=e=>{if(drawing){let p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke()}};c.onpointerup=c.onpointercancel=()=>drawing=false;
+$('clear').onclick=()=>{strokes=0;guide();$('traceMsg').textContent='Попробуй ещё раз!'};$('traceDone').onclick=()=>{if(strokes){stars++;save();completeTask();$('traceMsg').textContent='Здорово! Ты потренировал руку! ⭐';say('Прекрасно!')}else $('traceMsg').textContent='Сначала обведи букву!'};
+// Word building
+let wi=0,typed='';function newWord(){wi=(wi+1)%W.length;typed='';drawWord()}function drawWord(){let w=W[wi][0];$('wemoji').textContent=W[wi][1];$('slots').textContent=[...w].map((x,i)=>typed[i]||'_').join(' ');let pool=[...w];while(pool.length<6)pool.push('АБВГДЖЗИКЛМНОПРСТУ'[Math.floor(Math.random()*19)]);pool.sort(()=>Math.random()-.5);$('choices').innerHTML='';pool.forEach(ch=>{let b=document.createElement('button');b.className='choice';b.textContent=ch;b.onclick=()=>{if(ch===w[typed.length]){typed+=ch;drawWord();if(typed===w){$('buildMsg').textContent='Слово собрано! ⭐';stars+=2;save();completeTask();say('Ура! Слово собрано!')}}else{$('buildMsg').textContent='Подумай ещё немного!';say('Попробуй ещё раз!')}};$('choices').append(b)})}
+$('resetWord').onclick=()=>{typed='';$('buildMsg').textContent='';drawWord()};$('nextWord').onclick=()=>{$('buildMsg').textContent='';newWord()};
+// Memory pairs
+let first=null,lock=false,found=0;function newPairs(){let a=['🐱','🐱','🦊','🦊','🐻','🐻','🐰','🐰'].sort(()=>Math.random()-.5);first=null;lock=false;found=0;$('pairgrid').innerHTML='';a.forEach(v=>{let b=document.createElement('button');b.className='pair';b.textContent='?';b.onclick=()=>{if(lock||b.classList.contains('matched')||b===first)return;b.textContent=v;if(!first){first=b}else if(first.textContent===v){first.classList.add('matched');b.classList.add('matched');first=null;found+=2;if(found===8){$('pairMsg').textContent='Все пары найдены! ⭐';stars+=3;save();completeTask();say('Ты нашёл все пары!')}}else{lock=true;let f=first;setTimeout(()=>{f.textContent='?';b.textContent='?';first=null;lock=false},700)}};$('pairgrid').append(b)})}
+$('againPairs').onclick=newPairs;
+// Swap-tile mini puzzle
+let order=[0,1,2,3],selected=null,parts=['🦊','🌳','⭐','🏡'];function newPuzzle(){order=[0,1,2,3];for(let i=3;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}selected=null;drawPuzzle()}
+function drawPuzzle(){$('tiles').innerHTML='';order.forEach((v,i)=>{let b=document.createElement('button');b.className='tile'+(selected===i?' sel':'');b.textContent=parts[v];b.onclick=()=>{if(selected===null)selected=i;else{[order[selected],order[i]]=[order[i],order[selected]];selected=null;drawPuzzle();if(order.every((x,j)=>x===j)){$('puzzleMsg').textContent='Пазл собран! ⭐';stars+=2;save();completeTask();say('Пазл собран!')}}};$('tiles').append(b)})}
+$('shuffle').onclick=()=>{$('puzzleMsg').textContent='';newPuzzle()};
+$('gift').onclick=()=>{if(giftDay===day){$('giftText').textContent='Подарок на сегодня уже получен. Возвращайся завтра!';return}giftDay=day;localStorage.maGift=day;stars+=5;save();$('giftText').textContent='Сюрприз! Ты получил 5 звёзд! ⭐⭐⭐⭐⭐';$('gift').textContent='Подарок получен ✓';say('Сюрприз! Пять звёзд для тебя!')};
+if(giftDay===day){$('gift').textContent='Подарок получен ✓';$('giftText').textContent='Сегодняшний подарок уже открыт!'}
+
+// Сказочный рассказчик Филя: использует доступный голос устройства.
+const filyaLines=[
+"Привет, дружок! Я Филя. Сегодня мы узнаем новую букву и найдём волшебные звёзды!",
+"Ух ты! Какой ты внимательный! Каждая выученная буква открывает дорогу к приключениям!",
+"Не торопись. Ошибаться не страшно — так мы учимся. Я рядом и помогу!",
+"Ура! Наше путешествие продолжается. Давай заглянем в новое сказочное место!"
+];
+let filyaLineIndex=0;
+$('filyaTalk').onclick=()=>{let line=filyaLines[filyaLineIndex%filyaLines.length];filyaLineIndex++;$('filyaLine').textContent=line;say(line)};
+function updateMap(){
+ const n=learned.length;
+ const unlocked=[true,n>=3,n>=7,n>=12];
+ document.querySelectorAll('[data-stop]').forEach(b=>{
+   const k=+b.dataset.stop;b.classList.toggle('locked',!unlocked[k]);
+   b.classList.toggle('done',k===0&&n>=1 || k===1&&n>=3 || k===2&&n>=7 || k===3&&n>=12);
+   b.innerHTML=['<b>🌳</b>Лес букв','<b>🍭</b>Долина слов','<b>🏰</b>Замок загадок','<b>🐾</b>Звериная поляна'][k]+(unlocked[k]?'':' 🔒');
+ });
+}
+const stopInfo=[
+ ['🌳 Лес букв','Выучи первую букву алфавита или любую другую. Филя будет очень рад!','Выбери букву и нажми «Выучил».'],
+ ['🍭 Долина слов','Здесь живут слова. Чтобы открыть долину, выучи 3 буквы.','Выучи ещё '+Math.max(0,3-learned.length)+' букв.'],
+ ['🏰 Замок загадок','В замке спрятаны загадки и волшебные задания. Нужно знать 7 букв.','Выучи ещё '+Math.max(0,7-learned.length)+' букв.'],
+ ['🐾 Звериная поляна','На поляне тебя ждут друзья-животные. Нужно знать 12 букв.','Выучи ещё '+Math.max(0,12-learned.length)+' букв.']
+];
+let currentStop=0;
+function selectStop(k){
+ currentStop=k;let req=[0,3,7,12][k],open=learned.length>=req;
+ $('questTitle').textContent=stopInfo[k][0];$('questDesc').textContent=open?stopInfo[k][1]:'Это место пока закрыто. '+stopInfo[k][1];
+ $('questProgress').textContent=open?'Место открыто! ⭐':stopInfo[k][2];
+ $('questGo').textContent=open?'Отправиться!':'Учить буквы';
+ $('questGo').onclick=()=>{if(!open){document.querySelector('[data-page="letters"]').click();say('Давай выучим ещё несколько букв!')}else{let lines=['Добро пожаловать в Лес букв! Найди букву, с которой начинается твоё имя.','В Долине слов собери слово в игре!','В Замке загадок найди все пары картинок!','На Звериной поляне поздоровайся с нашими друзьями!'];$('questDesc').textContent=lines[k];say(lines[k]);if(k===1){document.querySelector('[data-page="games"]').click();document.querySelector('[data-mini="build"]').click()}if(k===2){document.querySelector('[data-page="games"]').click();document.querySelector('[data-mini="pairs"]').click()}}};
+}
+document.querySelectorAll('[data-stop]').forEach(b=>b.onclick=()=>selectStop(+b.dataset.stop));
+const oldRefresh=refresh;
+refresh=function(){oldRefresh();updateMap();selectStop(currentStop)};
+
+renderGrid();show(0);newWord();newPairs();newPuzzle();updateMap();selectStop(0);
+if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();try{Telegram.WebApp.setHeaderColor('#7254cf');Telegram.WebApp.setBackgroundColor('#eee8ff')}catch(e){}}
+</script></body></html>

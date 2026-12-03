@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#7657d5">
+  <title>Волшебный алфавит</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root{--purple:#7657d5;--pink:#ff82ad;--yellow:#ffd66b;--mint:#8ce3c0;--ink:#352b55;--paper:#fffaf2}
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(160deg,#eee8ff,#fff5e9 55%,#e8fff6);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
+    button{font:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .app{max-width:520px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .mascot{width:62px;height:62px;border-radius:22px;background:#fff;display:grid;place-items:center;font-size:39px;box-shadow:0 7px 0 #ded3ff}
+    h1{font-size:23px;line-height:1.1;margin:0 0 4px;color:#5c42b1}
+    .subtitle{font-size:13px;color:#766b91}
+    .progress-card,.panel{background:#ffffffd9;border:2px solid #fff;border-radius:24px;padding:16px;box-shadow:0 8px 24px #6c55a51a;margin-bottom:14px}
+    .progress-top{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:9px}
+    .bar{height:13px;background:#eee9fa;border-radius:20px;overflow:hidden}
+    .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8ce3c0,#64c9a0);border-radius:20px;transition:width .3s}
+    .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+    .tab{background:#ffffffb8;padding:11px 5px;border-radius:15px;color:#6c6088;font-size:13px;font-weight:800}
+    .tab.active{background:var(--purple);color:#fff;box-shadow:0 4px 0 #5940ad}
+    .screen{display:none}.screen.active{display:block}
+    .section-title{font-size:18px;font-weight:900;margin:2px 0 12px}
+    .letter-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+    .letter{aspect-ratio:1;background:#fff;border-radius:17px;color:#6047b3;font-size:24px;font-weight:900;box-shadow:0 4px 0 #e7defb;position:relative}
+    .letter.done{background:#e3fff2;color:#21865e}
+    .letter.done:after{content:"✓";position:absolute;right:5px;top:2px;font-size:11px}
+    .hero{background:linear-gradient(140deg,#fff0c9,#ffe5f0);border-radius:24px;padding:20px;text-align:center;border:2px solid #fff}
+    .big-letter{font-size:88px;font-weight:1000;line-height:1;color:#704fc5;text-shadow:3px 4px 0 #fff}
+    .picture{font-size:100px;line-height:1.2;margin:5px}
+    .word{font-size:25px;font-weight:900;color:#6047b3}
+    .hint{font-size:14px;color:#81749c;margin-top:5px}
+    .actions{display:flex;gap:9px;margin-top:14px}
+    .primary,.secondary{flex:1;padding:14px 10px;border-radius:16px;font-weight:900}
+    .primary{background:var(--purple);color:#fff;box-shadow:0 4px 0 #5940ad}
+    .secondary{background:#fff;color:#654eb0;box-shadow:0 4px 0 #e7defb}
+    .primary:active,.secondary:active,.letter:active{transform:translateY(2px);box-shadow:none}
+    .quiz-question{text-align:center;font-size:19px;font-weight:900;margin:8px 0 14px}
+    .answers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .answer{background:#fff;border-radius:18px;padding:18px 5px;font-size:32px;font-weight:1000;color:#654eb0;box-shadow:0 4px 0 #e7defb}
+    .answer.correct{background:#dfffee;color:#168257}
+    .answer.wrong{background:#ffe2e8;color:#c04d69}
+    .feedback{text-align:center;min-height:28px;font-weight:900;margin-top:12px}
+    .stars{font-size:19px;color:#b47b00;font-weight:900}
+    .small{font-size:12px;color:#8a7fa1;text-align:center;margin-top:12px}
+    .badge-row{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:12px}
+    .badge{background:#fff4c9;border-radius:30px;padding:7px 11px;font-size:12px;font-weight:800}
+    footer{text-align:center;color:#9a8fb0;font-size:11px;margin-top:15px}
+    @media(max-width:360px){.letter-grid{gap:6px}.letter{font-size:21px}.app{padding-left:12px;padding-right:12px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="mascot">🦊</div>
+    <div><h1>Волшебный алфавит</h1><div class="subtitle">Учимся играя вместе с Лисёнком Филей!</div></div>
+  </header>
+
+  <section class="progress-card">
+    <div class="progress-top"><span>Мой прогресс</span><span id="progressText">0 из 33 букв</span></div>
+    <div class="bar"><span id="progressBar"></span></div>
+    <div class="badge-row"><span class="badge">⭐ Звёзды: <b id="stars">0</b></span><span class="badge">🏅 Выучено: <b id="learned">0</b></span></div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-screen="learn">🔤 Буквы</button>
+    <button class="tab" data-screen="game">🎯 Игра</button>
+    <button class="tab" data-screen="rewards">🏆 Награды</button>
+  </nav>
+
+  <main>
+    <section class="screen active" id="learn">
+      <div class="section-title">Выбери букву</div>
+      <div class="letter-grid" id="letterGrid"></div>
+      <div style="height:14px"></div>
+      <div class="hero">
+        <div class="hint">Знакомься с буквой</div>
+        <div class="big-letter" id="bigLetter">А а</div>
+        <div class="picture" id="picture">🍉</div>
+        <div class="word" id="word">А — арбуз</div>
+        <div class="hint" id="letterHint">Послушай, как звучит буква!</div>
+        <div class="actions">
+          <button class="primary" id="speakBtn">🔊 Послушать</button>
+          <button class="secondary" id="learnBtn">⭐ Я выучил!</button>
+        </div>
+        <div class="actions">
+          <button class="secondary" id="prevBtn">← Назад</button>
+          <button class="secondary" id="nextBtn">Дальше →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="game">
+      <div class="panel">
+        <div class="section-title">🎯 Найди букву!</div>
+        <div class="quiz-question" id="question">Какая буква начинается в слове «арбуз»?</div>
+        <div class="picture" id="quizPicture" style="text-align:center">🍉</div>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback">Выбери правильный ответ 😊</div>
+        <div class="actions"><button class="primary" id="newQuestion">Следующее задание ➜</button></div>
+      </div>
+      <div class="small">За правильный ответ ты получишь ⭐</div>
+    </section>
+
+    <section class="screen" id="rewards">
+      <div class="panel" style="text-align:center">
+        <div style="font-size:76px">🏆</div>
+        <div class="section-title">Мои награды</div>
+        <div class="stars" style="font-size:26px">⭐ <span id="rewardStars">0</span></div>
+        <p>Каждая выученная буква и правильный ответ приближают тебя к звёздному кубку!</p>
+        <div class="badge-row"><span class="badge">🌱 Начинающий ученик</span><span class="badge">🦊 Друг Фили</span></div>
+      </div>
+    </section>
+  </main>
+  <footer>Игра для обучения • Занимайся вместе со взрослым</footer>
+</div>
+
+<script>
+const letters = [
+ ['А','а','🍉','арбуз'],['Б','б','🍌','банан'],['В','в','🚁','вертолёт'],['Г','г','🍄','гриб'],['Д','д','🏠','дом'],
+ ['Е','е','🦝','енот'],['Ё','ё','🌲','ёлка'],['Ж','ж','🪲','жук'],['З','з','☂️','зонт'],['И','и','🧸','игрушка'],
+ ['Й','й','🧘','йога'],['К','к','🐱','кот'],['Л','л','🦊','лиса'],['М','м','🍋','лимон'],['Н','н','🦏','носорог'],
+ ['О','о','🍊','апельсин'],['П','п','🐼','панда'],['Р','р','🐟','рыба'],['С','с','☀️','солнце'],['Т','т','🐯','тигр'],
+ ['У','у','🐌','улитка'],['Ф','ф','🔦','фонарик'],['Х','х','🐹','хомяк'],['Ц','ц','🐤','цыплёнок'],['Ч','ч','🫖','чайник'],
+ ['Ш','ш','🎈','шар'],['Щ','щ','🧹','щётка'],['Ъ','ъ','🪧','твёрдый знак'],['Ы','ы','🧀','сыр'],['Ь','ь','🪶','мягкий знак'],['Э','э','⚡','электричество'],['Ю','ю','🪀','юла'],['Я','я','🍎','яблоко']
+];
+let current = 0;
+let quizIndex = 0;
+let learned = JSON.parse(localStorage.getItem('magicAlphabetLearned') || '[]');
+let stars = Number(localStorage.getItem('magicAlphabetStars') || 0);
+const $ = id => document.getElementById(id);
+function save(){localStorage.setItem('magicAlphabetLearned',JSON.stringify(learned));localStorage.setItem('magicAlphabetStars',String(stars));updateProgress();}
+function updateProgress(){
+  $('progressText').textContent = `${learned.length} из 33 букв`;
+  $('progressBar').style.width = `${learned.length/33*100}%`;
+  $('stars').textContent = stars; $('learned').textContent = learned.length; $('rewardStars').textContent = stars;
+  document.querySelectorAll('.letter').forEach((b,i)=>b.classList.toggle('done',learned.includes(i)));
+}
+function renderGrid(){
+  $('letterGrid').innerHTML='';
+  letters.forEach((item,i)=>{const b=document.createElement('button');b.className='letter';b.textContent=item[0];b.setAttribute('aria-label',`Буква ${item[0]}`);b.onclick=()=>showLetter(i);$('letterGrid').appendChild(b);});
+  updateProgress();
+}
+function showLetter(i){
+  current=(i+letters.length)%letters.length;const [up,low,emoji,word]=letters[current];
+  $('bigLetter').textContent=`${up} ${low}`;$('picture').textContent=emoji;$('word').textContent=`${up} — ${word}`;
+  $('letterHint').textContent=current===10?'В этой букве слышится короткий звук «й».':(current>=27&&current<=29?'Эта буква помогает читать слова.':'Нажми «Послушать», а потом повтори!');
+  speak(`${up}. ${word}. Повтори: ${up}.`);updateProgress();
+}
+function speak(text){
+  if(!('speechSynthesis' in window)){ $('letterHint').textContent='Озвучивание не поддерживается этим браузером.';return; }
+  window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=0.82;u.pitch=1.35;
+  const voices=window.speechSynthesis.getVoices();const ru=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ru'));if(ru)u.voice=ru;
+  window.speechSynthesis.speak(u);
+}
+function markLearned(){
+  if(!learned.includes(current)){learned.push(current);stars+=2;save();$('letterHint').textContent='Ура! Ты выучил букву! +2 ⭐';}
+  else $('letterHint').textContent='Эта буква уже выучена! Молодец! ⭐';
+}
+function makeQuestion(){
+  quizIndex=Math.floor(Math.random()*letters.length);
+  const item=letters[quizIndex];$('question').textContent=`Найди букву, с которой начинается слово «${item[3]}»`;
+  $('quizPicture').textContent=item[2];$('feedback').textContent='Выбери правильный ответ 😊';$('answers').innerHTML='';
+  const opts=new Set([quizIndex]);while(opts.size<3)opts.add(Math.floor(Math.random()*letters.length));
+  [...opts].sort(()=>Math.random()-.5).forEach(i=>{
+    const b=document.createElement('button');b.className='answer';b.textContent=letters[i][0];b.onclick=()=>{
+      if(b.dataset.used)return;document.querySelectorAll('.answer').forEach(x=>x.dataset.used='1');
+      if(i===quizIndex){b.classList.add('correct');$('feedback').textContent='Ура! Правильно! ⭐';stars++;save();speak('Ура! Правильно! Ты молодец!');}
+      else{b.classList.add('wrong');$('feedback').textContent=`Попробуй ещё раз! Правильная буква — ${item[0]}.`;document.querySelectorAll('.answer').forEach(x=>{if(x.textContent===item[0])x.classList.add('correct')});speak(`Правильная буква ${item[0]}.`);}
+    };$('answers').appendChild(b);
+  });
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===b.dataset.screen));
+  if(b.dataset.screen==='game')makeQuestion();
+});
+$('speakBtn').onclick=()=>{const x=letters[current];speak(`${x[0]}. ${x[3]}. Повтори: ${x[0]}.`);};
+$('learnBtn').onclick=markLearned;$('prevBtn').onclick=()=>showLetter(current-1);$('nextBtn').onclick=()=>showLetter(current+1);$('newQuestion').onclick=makeQuestion;
+renderGrid();showLetter(0);makeQuestion();
+if(window.Telegram&&window.Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();try{Telegram.WebApp.setHeaderColor('#7657d5');Telegram.WebApp.setBackgroundColor('#eee8ff');}catch(e){}}
+</script>
+</body>
+</html>
